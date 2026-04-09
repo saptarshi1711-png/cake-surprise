@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cut the Cake 🎂</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #fff0f5;
+    padding-top: 40px;
+}
+h2 { color: #d63384; }
+
+#container {
+    position: relative;
+    display: inline-block;
+}
+
+#cake {
+    width: 300px;
+    border-radius: 15px;
+}
+
+#knife {
+    position: absolute;
+    top: 20%;
+    left: -100px;
+    width: 80px;
+    transform: rotate(20deg);
+    transition: 1s ease-in-out;
+}
+
+/* Knife movement */
+.cut-move {
+    left: 220px;
+}
+
+/* Button styling */
+#cutBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Message */
+#message {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Make a Wish 🎂</h2>
+
+<div id="container">
+    <img id="cake" src="cake.jpg">
+    <img id="knife" src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+</div>
+
+<br>
+
+<button id="cutBtn">Cut this cake 🎂</button>
+
+<div id="message">
+🎉 7 days left… and you cut this cake 7 years ago ❤️
+</div>
+
+<script>
+let knife = document.getElementById("knife");
+let msg = document.getElementById("message");
+let btn = document.getElementById("cutBtn");
+
+btn.onclick = () => {
+    knife.classList.add("cut-move");
+    btn.disabled = true;
+
+    setTimeout(() => {
+        msg.style.display = "block";
+    }, 1000);
+};
+</script>
+
+</body>
+</html>
